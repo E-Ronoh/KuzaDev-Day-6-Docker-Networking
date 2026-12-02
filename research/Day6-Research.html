@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day 6 - Docker Networking</title>
+</head>
+<body>
+
+    <h1>Day 6: Docker Networking</h1>
+
+    <h2>Task 1: Research - Docker Network Types</h2>
+    <p>A Docker network allows containers to communicate with one another, the host computer, and external networks.</p>
+
+    <ul>
+        <li><strong>Bridge:</strong> Connects containers through a virtual network. Custom bridge networks support automatic container-name resolution.</li>
+        <li><strong>Host:</strong> Allows a container to share the host computer's network.</li>
+        <li><strong>None:</strong> Disables normal network connectivity for a container.</li>
+    </ul>
+
+    <p>Docker provides different network types to support different communication needs, improve security, and control access to services.</p>
+
+    <h2>Task 2: Explore the Default Bridge Network</h2>
+    <p>Containers on the default bridge network can communicate using IP addresses. However, they cannot normally resolve one another using container names because automatic name resolution is not provided in the same way as on custom networks.</p>
+
+    <h2>Task 3: Create a Custom Network</h2>
+    <p>A custom bridge network is created by the developer using Docker's bridge driver. It allows selected containers to communicate and provides automatic name resolution.</p>
+
+    <h2>Task 4: Container-to-Container Communication</h2>
+    <p>Containers on the same custom network can communicate using container names. Docker's internal DNS translates a container name into its current IP address.</p>
+
+    <h2>Task 5: Inspect Your Network</h2>
+    <p>The <code>docker network inspect</code> command displays network details such as the subnet, gateway, connected containers, and their IP addresses. This information helps troubleshoot network connectivity.</p>
+
+    <h2>Task 6: Connect a Running Container to a Network</h2>
+    <p>A running container can be connected to an additional network without being recreated. It can therefore communicate with containers on more than one network. Disconnecting it removes that network connection.</p>
+
+    <h2>Task 7: Explore Network Isolation</h2>
+    <p>Containers on separate networks cannot normally communicate directly unless they share a network or an additional connection is configured. Network isolation helps restrict communication and protect sensitive services.</p>
+
+    <h2>Task 8: Docker Compose Networking</h2>
+    <p>Docker Compose creates a default project network and connects the services defined in the Compose file. Services can communicate using their service names.</p>
+    <p>In the Day 5 project, the Flask application used <strong>database</strong> as its MySQL hostname. Docker's internal DNS resolved this service name to the database container's IP address, so a fixed IP address was not required.</p>
+
+    <h2>Task 9: Clean Up</h2>
+    <p>The test containers and custom networks created for the exercises were removed after the practical work.</p>
+
+    <h2>Conclusion</h2>
+    <p>Docker networking allows containers to communicate in a controlled way. Understanding bridge networks, IP addresses, DNS, and network isolation helps developers build applications that are easier to manage and secure.</p>
+
+</body>
+</html>
+
